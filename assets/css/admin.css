@@ -1,0 +1,175 @@
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    width: 260px;
+    background-color: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: var(--xl);
+    position: fixed;
+    height: 100vh;
+}
+
+.admin-main {
+    flex: 1;
+    margin-left: 260px;
+    padding: var(--2xl);
+}
+
+.admin-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: var(--3xl);
+    display: block;
+}
+
+.admin-nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--md);
+    padding: var(--md);
+    color: var(--text-secondary);
+    border-radius: var(--radius-btn);
+    transition: all 0.3s ease;
+    margin-bottom: var(--sm);
+}
+
+.admin-nav-item:hover, .admin-nav-item.active {
+    background-color: var(--surface-2);
+    color: var(--text-primary);
+}
+
+.admin-nav-item i {
+    width: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--lg);
+    margin-bottom: var(--2xl);
+}
+
+.stat-card {
+    background-color: var(--surface);
+    padding: var(--xl);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+}
+
+.stat-card-title {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: var(--sm);
+}
+
+.stat-card-value {
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: var(--font-display);
+}
+
+.admin-card {
+    background-color: var(--surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border);
+    padding: var(--xl);
+}
+
+.form-group {
+    margin-bottom: var(--lg);
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: var(--sm);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    color: var(--text-primary);
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th, .admin-table td {
+    padding: var(--md);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.admin-table-img {
+    width: 40px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.action-btns {
+    display: flex;
+    gap: var(--sm);
+}
+
+.btn-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background-color: var(--surface-2);
+    color: var(--text-secondary);
+    transition: all 0.3s ease;
+}
+
+.btn-icon:hover {
+    background-color: var(--border);
+    color: var(--text-primary);
+}
+
+.btn-icon.delete:hover {
+    background-color: var(--error);
+    color: white;
+}
+
+/* Login Page Styles */
+.login-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: radial-gradient(circle at center, var(--surface-2) 0%, var(--background) 100%);
+}
+
+.login-card {
+    width: 400px;
+    padding: var(--2xl);
+    border-radius: var(--radius-card);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
