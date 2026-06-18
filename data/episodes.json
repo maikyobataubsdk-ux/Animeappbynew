@@ -1,0 +1,37 @@
+{
+  "episodes": [
+    {
+      "id": "ep_001",
+      "anime_id": "nh_001",
+      "season_id": "s1",
+      "episode_number": 1,
+      "title": "To You, 2000 Years in the Future",
+      "description": "The humans are suddenly attacked by a new breed of Titan.",
+      "thumbnail": "https://static.wikia.nocookie.net/shingekinokyojin/images/d/d3/To_You%2C_2000_Years_From_Now_episode_thumbnail.png",
+      "duration": "24:00",
+      "sources": [
+        {
+          "quality": "1080p",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+        },
+        {
+          "quality": "720p",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+        },
+        {
+          "quality": "480p",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+        }
+      ],
+      "subtitles": [
+        {
+          "lang": "English",
+          "url": "https://raw.githubusercontent.com/andreyvit/subtitle-examples/master/vtt/english.vtt"
+        }
+      ],
+      "air_date": "2013-04-07",
+      "views": 45000,
+      "created_at": "2024-01-01T00:00:00Z"
+    }
+  ]
+}

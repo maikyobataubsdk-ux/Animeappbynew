@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Anime - AniHub Admin</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="dashboard.html" class="admin-logo">AniHub</a>
+            <nav>
+                <a href="dashboard.html" class="admin-nav-item">
+                    <i class="lucide-layout-dashboard"></i> Dashboard
+                </a>
+                <a href="manage-anime.html" class="admin-nav-item">
+                    <i class="lucide-clapperboard"></i> Manage Anime
+                </a>
+                <a href="add-anime.html" class="admin-nav-item active">
+                    <i class="lucide-plus-circle"></i> Add Anime
+                </a>
+                <a href="add-episode.html" class="admin-nav-item">
+                    <i class="lucide-play-circle"></i> Add Episode
+                </a>
+                <a href="settings.html" class="admin-nav-item">
+                    <i class="lucide-settings"></i> Settings
+                </a>
+                <a href="#" id="logoutBtn" class="admin-nav-item" style="margin-top: var(--3xl); color: var(--error);">
+                    <i class="lucide-log-out"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header style="margin-bottom: var(--2xl);">
+                <h1>Add New Anime</h1>
+            </header>
+
+            <form id="addAnimeForm">
+                <div style="display: grid; grid-template-columns: 2fr 1fr; gap: var(--2xl);">
+                    <!-- Main Info -->
+                    <div class="admin-card">
+                        <div class="form-group">
+                            <label>Title (English)</label>
+                            <input type="text" id="title" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Title (Japanese)</label>
+                            <input type="text" id="title_jp" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="description" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Genres (Comma separated)</label>
+                            <input type="text" id="genres" class="form-control" placeholder="Action, Drama, Fantasy">
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--md);">
+                            <div class="form-group">
+                                <label>Studio</label>
+                                <input type="text" id="studio" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Release Year</label>
+                                <input type="number" id="release_year" class="form-control">
+                            </div>
+                        </div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--md);">
+                            <div class="form-group">
+                                <label>Rating (0-10)</label>
+                                <input type="number" id="rating" class="form-control" step="0.1" min="0" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label>Total Seasons</label>
+                                <input type="number" id="total_seasons" class="form-control" value="1" min="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meta & Media -->
+                    <div style="display: flex; flex-direction: column; gap: var(--lg);">
+                        <div class="admin-card">
+                            <div class="form-group">
+                                <label>Cover Image URL</label>
+                                <input type="text" id="cover" class="form-control" placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label>Banner Image URL</label>
+                                <input type="text" id="banner" class="form-control" placeholder="https://...">
+                            </div>
+                            <div class="form-group">
+                                <label>Trailer URL (YouTube Embed)</label>
+                                <input type="text" id="trailer" class="form-control" placeholder="https://youtube.com/embed/...">
+                            </div>
+                        </div>
+
+                        <div class="admin-card">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="status" class="form-control">
+                                    <option value="Ongoing">Ongoing</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Upcoming">Upcoming</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Type</label>
+                                <select id="type" class="form-control">
+                                    <option value="TV Series">TV Series</option>
+                                    <option value="Movie">Movie</option>
+                                    <option value="OVA">OVA</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: var(--sm);">
+                                <label style="display: flex; align-items: center; gap: var(--sm); cursor: pointer;">
+                                    <input type="checkbox" id="featured"> Featured
+                                </label>
+                                <label style="display: flex; align-items: center; gap: var(--sm); cursor: pointer;">
+                                    <input type="checkbox" id="trending"> Trending
+                                </label>
+                                <label style="display: flex; align-items: center; gap: var(--sm); cursor: pointer;">
+                                    <input type="checkbox" id="new_release"> New Release
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: var(--lg);">
+                    <h3>Season Configuration</h3>
+                    <div id="seasonsContainer" style="margin-top: var(--md);">
+                        <!-- Dynamic Season Forms -->
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--xl); display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary">Save Anime</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script type="module">
+        import { protectPage, adminLogout } from '../assets/js/auth.js';
+        import db from '../assets/js/db.js';
+
+        protectPage();
+
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            adminLogout();
+            window.location.href = 'login.html';
+        });
+
+        const seasonsContainer = document.getElementById('seasonsContainer');
+        const totalSeasonsInput = document.getElementById('total_seasons');
+
+        function updateSeasonForms() {
+            const count = parseInt(totalSeasonsInput.value) || 1;
+            seasonsContainer.innerHTML = '';
+            for (let i = 1; i <= count; i++) {
+                seasonsContainer.innerHTML += `
+                    <div class="season-form" style="padding: var(--md); border: 1px solid var(--border); border-radius: 8px; margin-bottom: var(--md); display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--md);">
+                        <div class="form-group">
+                            <label>Season ${i} Title</label>
+                            <input type="text" class="form-control season-title" value="Season ${i}" data-index="${i}">
+                        </div>
+                        <div class="form-group">
+                            <label>Episodes Count</label>
+                            <input type="number" class="form-control season-episodes" value="0" data-index="${i}">
+                        </div>
+                        <div class="form-group">
+                            <label>Year</label>
+                            <input type="number" class="form-control season-year" value="${new Date().getFullYear()}" data-index="${i}">
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        totalSeasonsInput.addEventListener('input', updateSeasonForms);
+        updateSeasonForms();
+
+        document.getElementById('addAnimeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const title = document.getElementById('title').value;
+            const animeId = 'nh_' + Date.now();
+            const slug = title.toLowerCase().replace(/ /g, '-').replace(/[^\w-]+/g, '');
+
+            const seasons = [];
+            const seasonForms = document.querySelectorAll('.season-form');
+            seasonForms.forEach((form, index) => {
+                seasons.push({
+                    season_id: 's' + (index + 1),
+                    season_number: index + 1,
+                    season_title: form.querySelector('.season-title').value,
+                    total_episodes: parseInt(form.querySelector('.season-episodes').value),
+                    cover: document.getElementById('cover').value,
+                    year: parseInt(form.querySelector('.season-year').value)
+                });
+            });
+
+            const newAnime = {
+                id: animeId,
+                title: title,
+                title_jp: document.getElementById('title_jp').value,
+                slug: slug,
+                cover: document.getElementById('cover').value,
+                banner: document.getElementById('banner').value,
+                trailer: document.getElementById('trailer').value,
+                description: document.getElementById('description').value,
+                genres: document.getElementById('genres').value.split(',').map(g => g.trim()),
+                status: document.getElementById('status').value,
+                type: document.getElementById('type').value,
+                studio: document.getElementById('studio').value,
+                release_year: parseInt(document.getElementById('release_year').value),
+                rating: parseFloat(document.getElementById('rating').value),
+                total_seasons: seasons.length,
+                seasons: seasons,
+                featured: document.getElementById('featured').checked,
+                trending: document.getElementById('trending').checked,
+                new_release: document.getElementById('new_release').checked,
+                views: 0,
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString()
+            };
+
+            await db.saveAnime(newAnime);
+            alert('Anime saved successfully! (Simulated - check console)');
+            window.location.href = 'manage-anime.html';
+        });
+    </script>
+</body>
+</html>

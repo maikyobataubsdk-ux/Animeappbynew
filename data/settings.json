@@ -1,0 +1,15 @@
+{
+  "site_name": "AniHub",
+  "tagline": "Your Universe of Anime",
+  "logo": "assets/images/logo.svg",
+  "accent_color": "#8B5CF6",
+  "hero_anime_id": "nh_001",
+  "maintenance_mode": false,
+  "ads_enabled": false,
+  "footer_text": "© 2025 AniHub. All rights reserved.",
+  "social_links": {
+    "telegram": "https://t.me/anihub",
+    "instagram": "",
+    "discord": ""
+  }
+}

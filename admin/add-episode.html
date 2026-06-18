@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Episode - AniHub Admin</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="dashboard.html" class="admin-logo">AniHub</a>
+            <nav>
+                <a href="dashboard.html" class="admin-nav-item">
+                    <i class="lucide-layout-dashboard"></i> Dashboard
+                </a>
+                <a href="manage-anime.html" class="admin-nav-item">
+                    <i class="lucide-clapperboard"></i> Manage Anime
+                </a>
+                <a href="add-anime.html" class="admin-nav-item">
+                    <i class="lucide-plus-circle"></i> Add Anime
+                </a>
+                <a href="add-episode.html" class="admin-nav-item active">
+                    <i class="lucide-play-circle"></i> Add Episode
+                </a>
+                <a href="settings.html" class="admin-nav-item">
+                    <i class="lucide-settings"></i> Settings
+                </a>
+                <a href="#" id="logoutBtn" class="admin-nav-item" style="margin-top: var(--3xl); color: var(--error);">
+                    <i class="lucide-log-out"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header style="margin-bottom: var(--2xl);">
+                <h1>Add New Episode</h1>
+            </header>
+
+            <form id="addEpisodeForm">
+                <div class="admin-card">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--lg);">
+                        <div class="form-group">
+                            <label>Select Anime</label>
+                            <select id="animeSelect" class="form-control" required>
+                                <option value="">Choose Anime...</option>
+                                <!-- Populated by JS -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Select Season</label>
+                            <select id="seasonSelect" class="form-control" required disabled>
+                                <option value="">Select Anime first...</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--md);">
+                        <div class="form-group">
+                            <label>Episode Number</label>
+                            <input type="number" id="episode_number" class="form-control" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (e.g. 24:00)</label>
+                            <input type="text" id="duration" class="form-control" value="24:00">
+                        </div>
+                        <div class="form-group">
+                            <label>Air Date</label>
+                            <input type="date" id="air_date" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Episode Title</label>
+                        <input type="text" id="title" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="description" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Thumbnail URL</label>
+                        <input type="text" id="thumbnail" class="form-control" placeholder="https://...">
+                    </div>
+                </div>
+
+                <div class="admin-card" style="margin-top: var(--lg);">
+                    <h3 style="margin-bottom: var(--md);">Video Sources</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--md);">
+                        <div class="form-group">
+                            <label>480p URL</label>
+                            <input type="text" id="url_480" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>720p URL</label>
+                            <input type="text" id="url_720" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>1080p URL</label>
+                            <input type="text" id="url_1080" class="form-control" placeholder="https://...">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--md);">
+                        <div class="form-group">
+                            <label>Subtitle URL (.vtt)</label>
+                            <input type="text" id="subtitle_url" class="form-control" placeholder="https://...">
+                        </div>
+                        <div class="form-group">
+                            <label>Subtitle Language</label>
+                            <input type="text" id="subtitle_lang" class="form-control" value="English">
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--xl); display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary">Save Episode</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script type="module">
+        import { protectPage, adminLogout } from '../assets/js/auth.js';
+        import db from '../assets/js/db.js';
+
+        protectPage();
+
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            adminLogout();
+            window.location.href = 'login.html';
+        });
+
+        const animeSelect = document.getElementById('animeSelect');
+        const seasonSelect = document.getElementById('seasonSelect');
+
+        async function initForm() {
+            const animeList = await db.getAnime();
+            animeSelect.innerHTML += animeList.map(a => `<option value="${a.id}">${a.title}</option>`).join('');
+
+            // Pre-select if anime ID is in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const animeId = urlParams.get('anime');
+            if (animeId) {
+                animeSelect.value = animeId;
+                updateSeasons(animeId);
+            }
+        }
+
+        async function updateSeasons(animeId) {
+            if (!animeId) {
+                seasonSelect.disabled = true;
+                seasonSelect.innerHTML = '<option value="">Select Anime first...</option>';
+                return;
+            }
+
+            const anime = await db.getAnimeById(animeId);
+            seasonSelect.innerHTML = anime.seasons.map(s => `<option value="${s.season_id}">${s.season_title}</option>`).join('');
+            seasonSelect.disabled = false;
+        }
+
+        animeSelect.addEventListener('change', (e) => updateSeasons(e.target.value));
+
+        document.getElementById('addEpisodeForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const sources = [];
+            if (document.getElementById('url_480').value) sources.push({ quality: '480p', url: document.getElementById('url_480').value });
+            if (document.getElementById('url_720').value) sources.push({ quality: '720p', url: document.getElementById('url_720').value });
+            if (document.getElementById('url_1080').value) sources.push({ quality: '1080p', url: document.getElementById('url_1080').value });
+
+            const newEpisode = {
+                id: 'ep_' + Date.now(),
+                anime_id: animeSelect.value,
+                season_id: seasonSelect.value,
+                episode_number: parseInt(document.getElementById('episode_number').value),
+                title: document.getElementById('title').value,
+                description: document.getElementById('description').value,
+                thumbnail: document.getElementById('thumbnail').value,
+                duration: document.getElementById('duration').value,
+                sources: sources,
+                subtitles: [{
+                    lang: document.getElementById('subtitle_lang').value,
+                    url: document.getElementById('subtitle_url').value
+                }],
+                air_date: document.getElementById('air_date').value,
+                views: 0,
+                created_at: new Date().toISOString()
+            };
+
+            await db.saveEpisode(newEpisode);
+            alert('Episode saved successfully! (Simulated - check console)');
+            window.location.href = 'manage-anime.html';
+        });
+
+        initForm();
+    </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Episode - AniHub</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/player.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+    <!-- Plyr CSS -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    <style>
+        .plyr {
+            --plyr-color-main: var(--primary);
+            border-radius: var(--radius-card);
+        }
+        .watch-header { margin-bottom: var(--lg); }
+        .watch-title { font-size: 1.8rem; margin-bottom: var(--xs); }
+        .watch-subtitle { color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="container" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="nav-logo">AniHub</a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn-icon"><i class="lucide-home"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container" style="padding-top: 100px;">
+        <div class="watch-header">
+            <h1 id="epTitle" class="watch-title">Loading...</h1>
+            <p id="animeName" class="watch-subtitle"></p>
+        </div>
+
+        <div class="watch-layout">
+            <!-- Player Area -->
+            <div>
+                <div class="player-container">
+                    <video id="player" playsinline controls>
+                        <!-- Sources will be added by JS -->
+                    </video>
+                </div>
+
+                <div class="admin-card" style="margin-top: var(--xl);">
+                    <h3>Episode Description</h3>
+                    <p id="epDesc" style="color: var(--text-secondary); margin-top: var(--md);"></p>
+
+                    <div style="margin-top: var(--lg); display: flex; gap: var(--md);">
+                        <button class="btn btn-secondary"><i class="lucide-share-2"></i> Share</button>
+                        <button class="btn btn-secondary"><i class="lucide-download"></i> Download</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar: Episode List -->
+            <aside class="episode-sidebar">
+                <div class="sidebar-header">Up Next</div>
+                <div id="episodeList" class="episode-list">
+                    <!-- Episodes will be populated here -->
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Plyr JS -->
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+    <script type="module" src="assets/js/player.js"></script>
+</body>
+</html>

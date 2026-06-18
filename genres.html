@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Genres - AniHub</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+    <style>
+        .genres-header { padding-top: 120px; margin-bottom: var(--3xl); }
+        .genre-list-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--lg);
+            margin-bottom: var(--3xl);
+        }
+        .genre-item {
+            display: flex;
+            align-items: center;
+            gap: var(--md);
+            padding: var(--lg);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .genre-item:hover, .genre-item.active {
+            border-color: var(--primary);
+            background: var(--surface-2);
+            transform: scale(1.05);
+        }
+        .genre-item i { font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="container" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="nav-logo">AniHub</a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn-icon"><i class="lucide-home"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container genres-header">
+        <h1 style="font-size: 2.5rem; margin-bottom: var(--2xl);">Browse by Genre</h1>
+
+        <div id="genreList" class="genre-list-grid">
+            <!-- Genres populated by JS -->
+        </div>
+
+        <h2 id="currentGenreTitle" style="margin-bottom: var(--xl);">All Anime</h2>
+        <div id="genreResults" class="anime-grid">
+            <!-- Results populated by JS -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>© 2025 AniHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import db from './assets/js/db.js';
+        import { renderAnimeGrid } from './assets/js/main.js';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let activeGenre = urlParams.get('genre') || '';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const genreList = document.getElementById('genreList');
+            const genreResults = document.getElementById('genreResults');
+            const currentGenreTitle = document.getElementById('currentGenreTitle');
+
+            const genres = await db.getGenres();
+
+            genreList.innerHTML = genres.map(g => `
+                <div class="genre-item ${activeGenre === g.name ? 'active' : ''}" data-name="${g.name}">
+                    <span>${g.icon}</span>
+                    <span style="font-weight: 600;">${g.name}</span>
+                </div>
+            `).join('');
+
+            async function loadGenre(name) {
+                activeGenre = name;
+                document.querySelectorAll('.genre-item').forEach(item => {
+                    item.classList.toggle('active', item.dataset.name === name);
+                });
+
+                let anime;
+                if (name) {
+                    anime = await db.getByGenre(name);
+                    currentGenreTitle.textContent = `${name} Anime`;
+                } else {
+                    anime = await db.getAnime();
+                    currentGenreTitle.textContent = `All Anime`;
+                }
+
+                renderAnimeGrid(anime, genreResults);
+            }
+
+            genreList.addEventListener('click', (e) => {
+                const item = e.target.closest('.genre-item');
+                if (item) {
+                    const name = item.dataset.name;
+                    loadGenre(name === activeGenre ? '' : name);
+                }
+            });
+
+            loadGenre(activeGenre);
+        });
+    </script>
+</body>
+</html>

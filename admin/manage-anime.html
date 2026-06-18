@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Anime - AniHub Admin</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="dashboard.html" class="admin-logo">AniHub</a>
+            <nav>
+                <a href="dashboard.html" class="admin-nav-item">
+                    <i class="lucide-layout-dashboard"></i> Dashboard
+                </a>
+                <a href="manage-anime.html" class="admin-nav-item active">
+                    <i class="lucide-clapperboard"></i> Manage Anime
+                </a>
+                <a href="add-anime.html" class="admin-nav-item">
+                    <i class="lucide-plus-circle"></i> Add Anime
+                </a>
+                <a href="add-episode.html" class="admin-nav-item">
+                    <i class="lucide-play-circle"></i> Add Episode
+                </a>
+                <a href="settings.html" class="admin-nav-item">
+                    <i class="lucide-settings"></i> Settings
+                </a>
+                <a href="#" id="logoutBtn" class="admin-nav-item" style="margin-top: var(--3xl); color: var(--error);">
+                    <i class="lucide-log-out"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--2xl);">
+                <h1>Manage Anime</h1>
+                <a href="add-anime.html" class="btn btn-primary">
+                    <i class="lucide-plus"></i> Add New Anime
+                </a>
+            </header>
+
+            <div class="admin-card">
+                <div style="margin-bottom: var(--lg); display: flex; gap: var(--md);">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search anime title..." style="max-width: 400px;">
+                    <select id="statusFilter" class="form-control" style="max-width: 200px;">
+                        <option value="all">All Status</option>
+                        <option value="Ongoing">Ongoing</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Anime</th>
+                            <th>Status</th>
+                            <th>Type</th>
+                            <th>Seasons</th>
+                            <th>Rating</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="animeTableBody">
+                        <!-- Data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { protectPage, adminLogout } from '../assets/js/auth.js';
+        import db from '../assets/js/db.js';
+
+        protectPage();
+
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            adminLogout();
+            window.location.href = 'login.html';
+        });
+
+        async function renderAnimeList(searchQuery = '', statusFilter = 'all') {
+            let anime = await db.getAnime();
+            const tableBody = document.getElementById('animeTableBody');
+
+            if (searchQuery) {
+                anime = anime.filter(a => a.title.toLowerCase().includes(searchQuery.toLowerCase()));
+            }
+
+            if (statusFilter !== 'all') {
+                anime = anime.filter(a => a.status === statusFilter);
+            }
+
+            tableBody.innerHTML = anime.map(a => `
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: var(--md);">
+                            <img src="${a.cover}" class="admin-table-img">
+                            <div>
+                                <div style="font-weight: 600;">${a.title}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">${a.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge" style="position: static; background: ${a.status === 'Ongoing' ? 'var(--warning)' : 'var(--success)'}">
+                            ${a.status}
+                        </span>
+                    </td>
+                    <td>${a.type}</td>
+                    <td>${a.seasons.length}</td>
+                    <td>⭐ ${a.rating}</td>
+                    <td>
+                        <div class="action-btns">
+                            <a href="add-episode.html?anime=${a.id}" class="btn-icon" title="Add Episode">
+                                <i class="lucide-play-circle"></i>
+                            </a>
+                            <button class="btn-icon" title="Edit Anime">
+                                <i class="lucide-edit"></i>
+                            </button>
+                            <button class="btn-icon delete" title="Delete Anime" onclick="confirm('Are you sure you want to delete this anime?')">
+                                <i class="lucide-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderAnimeList(e.target.value, document.getElementById('statusFilter').value);
+        });
+
+        document.getElementById('statusFilter').addEventListener('change', (e) => {
+            renderAnimeList(document.getElementById('searchInput').value, e.target.value);
+        });
+
+        renderAnimeList();
+    </script>
+</body>
+</html>

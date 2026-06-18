@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Anime - AniHub</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+    <style>
+        .search-header { padding-top: 120px; margin-bottom: var(--3xl); }
+        .filter-bar {
+            display: flex;
+            gap: var(--md);
+            margin-bottom: var(--2xl);
+            flex-wrap: wrap;
+        }
+        .filter-bar .form-control { max-width: 200px; background: var(--surface); }
+    </style>
+</head>
+<body>
+    <nav class="navbar scrolled">
+        <div class="container" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="nav-logo">AniHub</a>
+            <div class="nav-actions">
+                <a href="index.html" class="btn-icon"><i class="lucide-home"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container search-header">
+        <h1 style="font-size: 2.5rem; margin-bottom: var(--xl);">Search Results</h1>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput" class="form-control" style="max-width: 400px;" placeholder="Search title...">
+            <select id="genreFilter" class="form-control">
+                <option value="">All Genres</option>
+            </select>
+            <select id="statusFilter" class="form-control">
+                <option value="">All Status</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Completed">Completed</option>
+            </select>
+            <select id="typeFilter" class="form-control">
+                <option value="">All Types</option>
+                <option value="TV Series">TV Series</option>
+                <option value="Movie">Movie</option>
+            </select>
+        </div>
+
+        <div id="resultsGrid" class="anime-grid">
+            <!-- Results populated by JS -->
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container" style="text-align: center; color: var(--text-muted);">
+            <p>© 2025 AniHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import db from './assets/js/db.js';
+        import { renderAnimeGrid } from './assets/js/main.js';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialQuery = urlParams.get('q') || '';
+        const isNew = urlParams.get('new') === 'true';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const searchInput = document.getElementById('searchInput');
+            const genreFilter = document.getElementById('genreFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const typeFilter = document.getElementById('typeFilter');
+            const resultsGrid = document.getElementById('resultsGrid');
+
+            // Load Genres for filter
+            const genres = await db.getGenres();
+            genreFilter.innerHTML += genres.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
+
+            searchInput.value = initialQuery;
+
+            async function performSearch() {
+                let anime = await db.getAnime();
+                const query = searchInput.value.toLowerCase();
+                const genre = genreFilter.value;
+                const status = statusFilter.value;
+                const type = typeFilter.value;
+
+                if (isNew) {
+                    anime = anime.filter(a => a.new_release);
+                }
+
+                if (query) {
+                    anime = anime.filter(a => a.title.toLowerCase().includes(query) || a.title_jp.toLowerCase().includes(query));
+                }
+
+                if (genre) {
+                    anime = anime.filter(a => a.genres.includes(genre));
+                }
+
+                if (status) {
+                    anime = anime.filter(a => a.status === status);
+                }
+
+                if (type) {
+                    anime = anime.filter(a => a.type === type);
+                }
+
+                renderAnimeGrid(anime, resultsGrid);
+            }
+
+            [searchInput, genreFilter, statusFilter, typeFilter].forEach(el => {
+                el.addEventListener('input', performSearch);
+            });
+
+            performSearch();
+        });
+    </script>
+</body>
+</html>

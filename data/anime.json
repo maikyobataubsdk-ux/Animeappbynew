@@ -1,0 +1,37 @@
+{
+  "anime": [
+    {
+      "id": "nh_001",
+      "title": "Attack on Titan",
+      "title_jp": "Shingeki no Kyojin",
+      "slug": "attack-on-titan",
+      "cover": "https://m.media-amazon.com/images/M/MV5BN2NlZTBhMDAtMjNmOC00MDlhLTkzNTgtMGJkNzVlZTU3N2FhXkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_.jpg",
+      "banner": "https://images.alphacoders.com/131/1316521.jpg",
+      "trailer": "https://youtube.com/embed/LHtdKWJref4",
+      "description": "After his hometown is destroyed and his mother is killed, young Eren Jaeger vows to cleanse the earth of the giant humanoid Titans that have brought humanity to the brink of extinction.",
+      "genres": ["Action", "Drama", "Fantasy"],
+      "status": "Completed",
+      "type": "TV Series",
+      "studio": "MAPPA",
+      "release_year": 2013,
+      "rating": 9.1,
+      "total_seasons": 4,
+      "seasons": [
+        {
+          "season_id": "s1",
+          "season_number": 1,
+          "season_title": "Season 1",
+          "total_episodes": 25,
+          "cover": "https://m.media-amazon.com/images/M/MV5BN2NlZTBhMDAtMjNmOC00MDlhLTkzNTgtMGJkNzVlZTU3N2FhXkEyXkFqcGdeQXVyNjAwNDUxODI@._V1_.jpg",
+          "year": 2013
+        }
+      ],
+      "featured": true,
+      "trending": true,
+      "new_release": false,
+      "views": 150000,
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z"
+    }
+  ]
+}

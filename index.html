@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniHub - Your Universe of Anime</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+    <style>
+        .hero {
+            height: 80vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: var(--3xl);
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.4) blur(2px);
+            transition: background-image 0.8s ease;
+        }
+        .hero-content {
+            padding: 0 var(--2xl);
+            max-width: 800px;
+        }
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: var(--md);
+            line-height: 1.1;
+        }
+        .hero-meta {
+            display: flex;
+            gap: var(--md);
+            margin-bottom: var(--lg);
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--2xl);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .section-title {
+            margin: var(--2xl) 0 var(--xl);
+            display: flex;
+            align-items: center;
+            gap: var(--md);
+            font-size: 1.8rem;
+        }
+        .section-title i { color: var(--primary); }
+
+        .genre-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: var(--md);
+        }
+        .genre-card {
+            padding: var(--xl);
+            border-radius: var(--radius-card);
+            text-align: center;
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .genre-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--glow-primary);
+        }
+        .genre-icon { font-size: 2rem; margin-bottom: var(--sm); display: block; }
+
+        .search-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            padding: 100px var(--2xl);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container" style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html" class="nav-logo">AniHub</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link active">Home</a></li>
+                <li><a href="genres.html" class="nav-link">Browse</a></li>
+                <li><a href="search.html?new=true" class="nav-link">New Releases</a></li>
+                <li><a href="genres.html" class="nav-link">Genres</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="searchBtn" class="btn-icon"><i class="lucide-search"></i></button>
+                <a href="admin/login.html" class="btn-icon"><i class="lucide-user"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Overlay -->
+    <div id="searchOverlay" class="search-overlay">
+        <button id="closeSearch" class="btn-icon" style="position: absolute; top: 30px; right: 30px;"><i class="lucide-x" style="width: 32px; height: 32px;"></i></button>
+        <div class="container" style="max-width: 800px;">
+            <input type="text" id="globalSearchInput" placeholder="Search anime, movies..." style="width: 100%; background: transparent; border: none; border-bottom: 2px solid var(--primary); color: white; font-size: 2.5rem; padding: var(--md); font-family: var(--font-display);">
+            <div id="searchResults" class="anime-grid" style="margin-top: var(--3xl);"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-content fade-in-up">
+            <div class="hero-meta" id="heroMeta"></div>
+            <h1 class="hero-title" id="heroTitle">Loading...</h1>
+            <p class="hero-desc" id="heroDesc"></p>
+            <div style="display: flex; gap: var(--md);">
+                <a href="#" id="heroWatchBtn" class="btn btn-primary"><i class="lucide-play"></i> Watch Now</a>
+                <button class="btn btn-secondary"><i class="lucide-plus"></i> Watchlist</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Trending -->
+        <h2 class="section-title"><i class="lucide-trending-up"></i> Trending Now</h2>
+        <div class="anime-grid" id="trendingGrid"></div>
+
+        <!-- New Releases -->
+        <h2 class="section-title"><i class="lucide-zap"></i> New Releases</h2>
+        <div class="anime-grid" id="newReleasesGrid"></div>
+
+        <!-- Browse by Genre -->
+        <h2 class="section-title"><i class="lucide-layers"></i> Browse by Genre</h2>
+        <div class="genre-grid" id="genreGrid"></div>
+
+        <!-- Popular -->
+        <h2 class="section-title"><i class="lucide-star"></i> Popular This Week</h2>
+        <div class="anime-grid" id="popularGrid"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <a href="index.html" class="nav-logo">AniHub</a>
+                <p id="footerTagline" style="color: var(--text-secondary); margin-top: var(--sm);"></p>
+            </div>
+            <div id="footerLinks" style="display: flex; gap: var(--xl);">
+                <!-- Social links -->
+            </div>
+        </div>
+        <div class="container" style="margin-top: var(--2xl); border-top: 1px solid var(--border); padding-top: var(--xl); text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+            <p id="footerCopyright"></p>
+        </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

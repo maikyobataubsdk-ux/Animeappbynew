@@ -1,0 +1,12 @@
+{
+  "genres": [
+    { "id": "g1", "name": "Action", "icon": "⚔️", "color": "#EF4444" },
+    { "id": "g2", "name": "Romance", "icon": "💕", "color": "#EC4899" },
+    { "id": "g3", "name": "Fantasy", "icon": "🌟", "color": "#F59E0B" },
+    { "id": "g4", "name": "Sci-Fi", "icon": "🚀", "color": "#3B82F6" },
+    { "id": "g5", "name": "Horror", "icon": "👻", "color": "#6B7280" },
+    { "id": "g6", "name": "Comedy", "icon": "😂", "color": "#10B981" },
+    { "id": "g7", "name": "Drama", "icon": "🎭", "color": "#8B5CF6" },
+    { "id": "g8", "name": "Thriller", "icon": "🔥", "color": "#F97316" }
+  ]
+}

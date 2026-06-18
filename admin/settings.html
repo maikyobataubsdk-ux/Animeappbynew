@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Settings - AniHub Admin</title>
+    <link rel="stylesheet" href="../assets/css/main.css">
+    <link rel="stylesheet" href="../assets/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide-static@0.321.0/font/lucide.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="dashboard.html" class="admin-logo">AniHub</a>
+            <nav>
+                <a href="dashboard.html" class="admin-nav-item">
+                    <i class="lucide-layout-dashboard"></i> Dashboard
+                </a>
+                <a href="manage-anime.html" class="admin-nav-item">
+                    <i class="lucide-clapperboard"></i> Manage Anime
+                </a>
+                <a href="add-anime.html" class="admin-nav-item">
+                    <i class="lucide-plus-circle"></i> Add Anime
+                </a>
+                <a href="add-episode.html" class="admin-nav-item">
+                    <i class="lucide-play-circle"></i> Add Episode
+                </a>
+                <a href="settings.html" class="admin-nav-item active">
+                    <i class="lucide-settings"></i> Settings
+                </a>
+                <a href="#" id="logoutBtn" class="admin-nav-item" style="margin-top: var(--3xl); color: var(--error);">
+                    <i class="lucide-log-out"></i> Logout
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header style="margin-bottom: var(--2xl);">
+                <h1>Site Settings</h1>
+            </header>
+
+            <form id="settingsForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--2xl);">
+                    <!-- General Settings -->
+                    <div class="admin-card">
+                        <h3 style="margin-bottom: var(--lg);">General</h3>
+                        <div class="form-group">
+                            <label>Site Name</label>
+                            <input type="text" id="site_name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Tagline</label>
+                            <input type="text" id="tagline" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Logo URL</label>
+                            <input type="text" id="logo" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Accent Color</label>
+                            <input type="color" id="accent_color" class="form-control" style="height: 50px;">
+                        </div>
+                        <div class="form-group">
+                            <label>Hero Anime ID</label>
+                            <input type="text" id="hero_anime_id" class="form-control">
+                        </div>
+                    </div>
+
+                    <!-- Social & Other -->
+                    <div style="display: flex; flex-direction: column; gap: var(--lg);">
+                        <div class="admin-card">
+                            <h3 style="margin-bottom: var(--lg);">Social Links</h3>
+                            <div class="form-group">
+                                <label>Telegram</label>
+                                <input type="text" id="telegram" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Instagram</label>
+                                <input type="text" id="instagram" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Discord</label>
+                                <input type="text" id="discord" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="admin-card">
+                            <h3 style="margin-bottom: var(--lg);">Footer & Modes</h3>
+                            <div class="form-group">
+                                <label>Footer Text</label>
+                                <input type="text" id="footer_text" class="form-control">
+                            </div>
+                            <div style="display: flex; gap: var(--xl);">
+                                <label style="display: flex; align-items: center; gap: var(--sm); cursor: pointer;">
+                                    <input type="checkbox" id="maintenance_mode"> Maintenance Mode
+                                </label>
+                                <label style="display: flex; align-items: center; gap: var(--sm); cursor: pointer;">
+                                    <input type="checkbox" id="ads_enabled"> Enable Ads
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-top: var(--xl); display: flex; justify-content: flex-end;">
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script type="module">
+        import { protectPage, adminLogout } from '../assets/js/auth.js';
+        import db from '../assets/js/db.js';
+
+        protectPage();
+
+        const logoutBtn = document.getElementById('logoutBtn');
+        logoutBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            adminLogout();
+            window.location.href = 'login.html';
+        });
+
+        async function initSettings() {
+            const settings = await db.getSettings();
+            document.getElementById('site_name').value = settings.site_name;
+            document.getElementById('tagline').value = settings.tagline;
+            document.getElementById('logo').value = settings.logo;
+            document.getElementById('accent_color').value = settings.accent_color;
+            document.getElementById('hero_anime_id').value = settings.hero_anime_id;
+            document.getElementById('telegram').value = settings.social_links.telegram;
+            document.getElementById('instagram').value = settings.social_links.instagram;
+            document.getElementById('discord').value = settings.social_links.discord;
+            document.getElementById('footer_text').value = settings.footer_text;
+            document.getElementById('maintenance_mode').checked = settings.maintenance_mode;
+            document.getElementById('ads_enabled').checked = settings.ads_enabled;
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const updatedSettings = {
+                site_name: document.getElementById('site_name').value,
+                tagline: document.getElementById('tagline').value,
+                logo: document.getElementById('logo').value,
+                accent_color: document.getElementById('accent_color').value,
+                hero_anime_id: document.getElementById('hero_anime_id').value,
+                social_links: {
+                    telegram: document.getElementById('telegram').value,
+                    instagram: document.getElementById('instagram').value,
+                    discord: document.getElementById('discord').value,
+                },
+                footer_text: document.getElementById('footer_text').value,
+                maintenance_mode: document.getElementById('maintenance_mode').checked,
+                ads_enabled: document.getElementById('ads_enabled').checked
+            };
+
+            await db.saveSettings(updatedSettings);
+            alert('Settings saved successfully! (Simulated)');
+        });
+
+        initSettings();
+    </script>
+</body>
+</html>
